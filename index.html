@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault - Cloud Encryption</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <h2>⬡ SecureVault</h2>
+    <p class="subtitle">CLOUD SECURITY</p>
+
+    <nav>
+      <button class="nav active" data-page="dashboard">Dashboard</button>
+      <button class="nav" data-page="upload">Upload Files</button>
+      <button class="nav" data-page="encrypt">Encryption</button>
+      <button class="nav" data-page="decrypt">Decryption</button>
+      <button class="nav" data-page="files">My Secure Files</button>
+    </nav>
+
+    <div class="security">
+      <p>SECURITY STATUS</p>
+      <span>● Interface Active</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header>
+      <div>
+        <p class="subtitle">SECURE CLOUD STORAGE</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="avatar">AK</div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="welcome">
+        <p>WELCOME TO SECUREVAULT</p>
+        <h2>Your files. Your privacy.</h2>
+        <p>Manage your secure files in one place.</p>
+        <button class="primary" onclick="showPage('upload')">
+          + Upload New File
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="card">
+          <p>Total Files</p>
+          <h2 id="totalFiles">0</h2>
+        </div>
+        <div class="card">
+          <p>Encrypted Files</p>
+          <h2 id="encryptedFiles">0</h2>
+        </div>
+        <div class="card">
+          <p>Storage Used</p>
+          <h2 id="storageUsed">0 KB</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Recent Files</h3>
+        <div id="recentFiles">No files uploaded yet.</div>
+      </div>
+    </section>
+
+    <section id="upload" class="page hidden">
+      <div class="panel">
+        <h2>Upload Your File</h2>
+        <p>Select a file from your device.</p>
+        <input type="file" id="fileInput">
+        <p id="selectedFile">No file selected</p>
+        <button class="primary" onclick="uploadFile()">Add File</button>
+      </div>
+    </section>
+
+    
+<section id="encrypt" class="page hidden">
+  <div class="panel">
+    <h2>🔒 File Encryption</h2>
+    <p>Select a file and create a secure encrypted copy.</p>
+
+    <select id="encryptSelect">
+      <option value="">Select a file</option>
+    </select>
+
+    <input
+      type="password"
+      id="encryptPassword"
+      placeholder="Enter encryption password"
+    >
+
+    <button class="primary" onclick="encryptFile()">
+      Encrypt & Download
+    </button>
+
+    <p id="encryptMessage" class="message"></p>
+  </div>
+</section>
+
+
+    
+<section id="decrypt" class="page hidden">
+  <div class="panel">
+    <h2>🔓 File Decryption</h2>
+    <p>Select your encrypted .svault file.</p>
+
+    <input
+      type="file"
+      id="encryptedFileInput"
+      accept=".svault,application/json"
+    >
+
+    <input
+      type="password"
+      id="decryptPassword"
+      placeholder="Enter decryption password"
+    >
+
+    <button class="primary" onclick="decryptFile()">
+      Decrypt & Download
+    </button>
+
+    <p id="decryptMessage" class="message"></p>
+  </div>
+</section>
+
+
+    <section id="files" class="page hidden">
+      <div class="panel">
+        <h2>My Secure Files</h2>
+        <div id="allFiles">No files available.</div>
+      </div>
+    </section>
+
+    <footer>
+      SecureVault © 2026 | Cloud Data Encryption
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
